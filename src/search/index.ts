@@ -1,0 +1,14 @@
+export { SearchIndex } from './SearchIndex';
+export { SearchEngine } from './SearchEngine';
+export { SearchProvider, useSearch } from './SearchProvider';
+export { CommandRegistry, getCommandRegistry, resetCommandRegistry } from './CommandRegistry';
+export { NavigationHistoryService } from './NavigationHistoryService';
+export { FavoritesService } from './FavoritesService';
+export { SavedSearchesService } from './SavedSearchesService';
+export { KeyboardShortcutProvider, useShortcuts } from './KeyboardShortcutProvider';
+export type { SearchEntity, SearchableItem, SearchResult, SearchQuery, SearchIndexEntry } from './SearchTypes';
+export type { Command, CommandCategory } from './CommandRegistry';
+export type { NavigationEntry } from './NavigationHistoryService';
+export type { FavoriteItem } from './FavoritesService';
+export type { SavedSearchEntry } from './SavedSearchesService';
+export type { Shortcut } from './KeyboardShortcutProvider';
