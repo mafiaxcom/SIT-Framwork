@@ -12,6 +12,7 @@
 import React from 'react';
 import type { StepFormProps } from './StepFormBase';
 import { FormTextField, FormSelectField, FormSection } from './StepFormBase';
+import { ALL_INSTRUMENT_TYPES, getInstrumentMetadata } from '../../../instruments';
 
 const biasOptions = [
   { value: 'BULLISH', label: 'Bullish' },
@@ -41,12 +42,15 @@ export function HtfBiasForm({ values, setValue, readOnly }: StepFormProps) {
   return (
     <div>
       <FormSection title="Higher Timeframe Bias Assessment" />
-      <FormTextField
+      <FormSelectField
         label="Instrument"
         value={(values.instrument as string) ?? ''}
+        options={ALL_INSTRUMENT_TYPES.map((it) => {
+          const meta = getInstrumentMetadata(it);
+          return { value: it, label: meta?.displayName ?? it };
+        })}
         onChange={(v) => setValue('instrument', v)}
         readOnly={readOnly}
-        placeholder="e.g. EUR/USD"
         required
       />
       <FormSelectField

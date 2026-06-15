@@ -52,6 +52,7 @@ import type {
 } from '../application';
 
 import type { Timeframe, WorkflowStepId, SessionOutcome } from '../domain';
+import type { InstrumentType } from '../instruments';
 
 import {
   createDispatcher,
@@ -274,13 +275,13 @@ export class StateManager {
   /**
    * Create a new trading session (UC-S1).
    *
-   * @param instrument  The trading instrument (e.g. "EUR/USD").
+   * @param instrument  The trading instrument.
    * @param timeframe   The higher timeframe (e.g. "H1").
    * @returns           Result containing the new SessionDTO on
    *                    success, or an ApplicationError.
    */
   createSession(
-    instrument: string,
+    instrument: InstrumentType,
     timeframe: string,
   ): Result<SessionDTO, ApplicationError> {
     // Mutex check

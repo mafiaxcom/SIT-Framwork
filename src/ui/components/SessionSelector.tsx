@@ -2,6 +2,8 @@ import React, { useState, useEffect, useMemo } from 'react';
 import { useApp } from '../context/StateContext';
 import { SessionSearchBar, SessionFilterPanel, SessionStatisticsPanel, SessionArchiveView, SessionActionsMenu } from './sessions';
 import type { SessionSummaryDTO } from '../../application';
+import { ALL_INSTRUMENT_TYPES, getInstrumentMetadata } from '../../instruments';
+import type { InstrumentType } from '../../instruments';
 
 type SessionStatus = 'IN_PROGRESS' | 'COMPLETED' | 'ABANDONED';
 
@@ -73,7 +75,7 @@ export function SessionSelector() {
     pushError,
   } = useApp();
 
-  const [instrument, setInstrument] = useState('');
+  const [instrument, setInstrument] = useState<InstrumentType | ''>('');
   const [timeframe, setTimeframe] = useState('H1');
   const [validationError, setValidationError] = useState<string | null>(null);
   const [commandError, setCommandError] = useState<string | null>(null);
@@ -123,12 +125,12 @@ export function SessionSelector() {
     setCommandError(null);
     clearError();
 
-    if (!instrument.trim()) {
-      setValidationError('Instrument is required.');
+    if (!instrument) {
+      setValidationError('Please select an instrument.');
       return;
     }
 
-    const result = createSession(instrument.trim(), timeframe);
+    const result = createSession(instrument, timeframe);
     if (!result.success) {
       const msg = result.error.displayMessage;
       setCommandError(msg);
@@ -270,18 +272,27 @@ export function SessionSelector() {
         <div style={{ display: 'flex', gap: 12, alignItems: 'flex-end' }}>
           <div style={{ ...inputGroupStyle, flex: 1, marginBottom: 0 }}>
             <label style={labelStyle} htmlFor="instrument-input">Instrument</label>
-            <input
+            <select
               id="instrument-input"
-              type="text"
               value={instrument}
-              onChange={(e) => setInstrument(e.target.value)}
-              placeholder="e.g. EUR/USD, BTC/USD, AAPL"
+              onChange={(e) => setInstrument(e.target.value as InstrumentType | '')}
               style={{
                 width: '100%', padding: '8px 12px', border: '1px solid #d1d5db',
                 borderRadius: '4px', fontSize: '0.9rem', boxSizing: 'border-box',
+                background: '#fff',
               }}
               disabled={isProcessing}
-            />
+            >
+              <option value="">Select instrument...</option>
+              {ALL_INSTRUMENT_TYPES.map((it) => {
+                const meta = getInstrumentMetadata(it);
+                return (
+                  <option key={it} value={it}>
+                    {meta?.displayName ?? it}
+                  </option>
+                );
+              })}
+            </select>
           </div>
 
           <div style={{ ...inputGroupStyle, marginBottom: 0, width: '150px' }}>
@@ -301,10 +312,10 @@ export function SessionSelector() {
 
           <button
             onClick={handleCreateSession}
-            disabled={isProcessing || !instrument.trim()}
+            disabled={isProcessing || !instrument}
             style={{
               padding: '8px 20px',
-              background: !instrument.trim() ? '#9ca3af' : '#2563eb',
+              background: !instrument ? '#9ca3af' : '#2563eb',
               color: '#fff',
               border: 'none',
               borderRadius: '4px',

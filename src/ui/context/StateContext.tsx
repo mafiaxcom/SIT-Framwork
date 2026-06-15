@@ -19,6 +19,7 @@ import type { StateManager } from '../../state';
 import type { ApplicationState, PresentationState, ErrorLogEntry, AutoSaveState } from '../../state';
 import type { SessionDTO, StepDTO, ScoreDTO, SessionSummaryDTO, ValidationResultDTO } from '../../application';
 import type { NavigationView } from '../../state';
+import type { InstrumentType } from '../../instruments';
 
 // ============================================================
 // Context Value Type
@@ -46,7 +47,7 @@ export interface ApplicationContextValue {
   validationResults: ValidationResultDTO[];
 
   // ── Session Commands ────────────────────────────────────
-  createSession: (instrument: string, timeframe: string) => ReturnType<StateManager['createSession']>;
+  createSession: (instrument: InstrumentType, timeframe: string) => ReturnType<StateManager['createSession']>;
   abandonSession: (sessionId: string, reason?: string | null) => ReturnType<StateManager['abandonSession']>;
   loadSession: (sessionId: string) => boolean;
 
@@ -205,7 +206,7 @@ export function StateProvider({ manager, children }: StateProviderProps) {
     clearErrorLog: () => manager.clearErrorLog(),
 
     // Session commands (require explicit sessionId)
-    createSession: (instrument: string, timeframe: string) => manager.createSession(instrument, timeframe),
+    createSession: (instrument: InstrumentType, timeframe: string) => manager.createSession(instrument, timeframe),
     abandonSession: (sessionId: string, reason?: string | null) => manager.abandonSession(sessionId, reason ?? null),
     loadSession: (sessionId: string) => manager.loadSession(sessionId),
 

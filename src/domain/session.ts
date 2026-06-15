@@ -28,6 +28,8 @@ import {
   SessionStatus,
 } from './types';
 
+import type { InstrumentType } from '../instruments';
+
 import {
   getWorkflowStep,
   getWorkflowStepBySequence,
@@ -100,12 +102,12 @@ function createId(): string {
  * Step 1 (htf_bias) starts as AVAILABLE. All other steps start
  * as LOCKED.
  *
- * @param instrument  The trading instrument (e.g. "EUR/USD").
+ * @param instrument  The trading instrument.
  * @param timeframe   The selected higher timeframe.
  * @returns            A new session in IN_PROGRESS status.
  */
 export function createSession(
-  instrument: string,
+  instrument: InstrumentType,
   timeframe: Timeframe,
 ): AnalysisSession {
   const sessionId = createId() as string & { readonly __brand: 'SessionId' };

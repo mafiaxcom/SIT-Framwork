@@ -5,6 +5,7 @@ import { SessionSelector } from '../components/SessionSelector';
 import { renderWithState } from './test-utils';
 import type { SessionSummaryDTO } from '../../application';
 import { ApplicationError, ErrorCategory, ErrorSeverity } from '../../application/errors';
+import { InstrumentType } from '../../instruments';
 
 function makeSession(id: string, overrides: Partial<SessionSummaryDTO> = {}): SessionSummaryDTO {
   return {
@@ -41,7 +42,7 @@ describe('SessionSelector — Create Session', () => {
   it('enables create button when instrument is filled', () => {
     renderWithState(<SessionSelector />);
     const input = screen.getByLabelText('Instrument');
-    fireEvent.change(input, { target: { value: 'BTC/USD' } });
+    fireEvent.change(input, { target: { value: InstrumentType.VIX75 } });
     const button = screen.getByText('Create Session') as HTMLButtonElement;
     expect(button.disabled).toBe(false);
   });
@@ -58,7 +59,7 @@ describe('SessionSelector — Create Session', () => {
     const duplicateError = new ApplicationError(
       'SESSION_ALREADY_ACTIVE',
       'Active session already exists',
-      'An active session already exists for BTC/USD on H1. Complete or abandon it before starting a new one.',
+      'An active session already exists for VIX 75 on H1. Complete or abandon it before starting a new one.',
       409,
       ErrorCategory.WORKFLOW_ERROR,
       ErrorSeverity.ERROR,
@@ -72,11 +73,11 @@ describe('SessionSelector — Create Session', () => {
     });
 
     const input = screen.getByLabelText('Instrument');
-    fireEvent.change(input, { target: { value: 'BTC/USD' } });
+    fireEvent.change(input, { target: { value: InstrumentType.VIX75 } });
 
     fireEvent.click(screen.getByText('Create Session'));
 
-    expect(screen.getByText(/already exists for BTC\/USD on H1/)).toBeTruthy();
+    expect(screen.getByText(/already exists for VIX 75 on H1/)).toBeTruthy();
   });
 });
 

@@ -1,0 +1,41 @@
+- generic [ref=e3]:
+  - banner "Application header" [ref=e4]:
+    - generic [ref=e5]:
+      - heading "SITTrading Process Application" [level=1] [ref=e6]
+      - generic "Sessions view" [ref=e7]: Sessions
+    - generic [ref=e9]:
+      - status "Not yet saved" [ref=e10]: No saves yet
+      - button "Open command palette (Ctrl+K)" [ref=e11] [cursor=pointer]: ⌘
+      - button "Open recent activity" [ref=e12] [cursor=pointer]: ⏱
+      - button "Open import/export panel" [ref=e13] [cursor=pointer]: ⇆
+      - button "Open diagnostics panel" [ref=e14] [cursor=pointer]: 🔍
+  - main "Main content" [ref=e16]:
+    - generic [ref=e17]:
+      - heading "Session Selector" [level=2] [ref=e18]
+      - paragraph [ref=e19]: Select an existing session or create a new one.
+      - generic [ref=e20]:
+        - heading "Create New Session" [level=3] [ref=e21]
+        - generic [ref=e22]:
+          - generic [ref=e23]:
+            - generic [ref=e24]: Instrument
+            - combobox "Instrument" [active] [ref=e25]:
+              - option "Select instrument..."
+              - option "Volatility 75 Index" [selected]
+              - option "Volatility 25 Index"
+          - generic [ref=e26]:
+            - generic [ref=e27]: Timeframe
+            - combobox "Timeframe" [ref=e28]:
+              - option "M1"
+              - option "M5"
+              - option "M15"
+              - option "M30"
+              - option "H1" [selected]
+              - option "H4"
+              - option "D1"
+              - option "W1"
+              - option "MN"
+          - button "Create Session" [ref=e29] [cursor=pointer]
+      - generic [ref=e30]:
+        - paragraph [ref=e31]: No trading sessions yet.
+        - paragraph [ref=e32]: Create your first trading session to begin tracking your workflow.
+  - contentinfo "Application footer" [ref=e33]: Trading Process Application — Workflow enforcement tool. Not financial advice.

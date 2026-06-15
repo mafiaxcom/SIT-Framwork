@@ -14,3 +14,20 @@ export * from './session';
 export * from './scoring';
 export * from './validation';
 export * from './events';
+
+// WR-3.0 Intelligence Verification
+export * from './intelligence-verification';
+
+// WR-6.1 Deployment Certification
+export { DeploymentCertificationEngine } from './deployment-certification';
+export type {
+  CertificationStatus,
+  GovernanceComplianceSignal,
+  IntegritySignal,
+  IntelligenceVerificationSignal,
+  PerformanceSignal,
+  InventorySignal,
+  DependencySignal,
+  CertificationDimension,
+  DeploymentCertificationReport,
+} from './deployment-certification';

@@ -10,7 +10,7 @@ export class ConsoleAdapter implements TelemetryAdapter {
   }
 
   record(event: TelemetryEvent): void {
-    if (process?.env?.NODE_ENV === 'test') return;
+    if (typeof process !== 'undefined' && process.env?.NODE_ENV === 'test') return;
     console.log(`${this.prefix} ${event.type}`, {
       timestamp: event.timestamp,
       ...(event.data ? { data: event.data } : {}),

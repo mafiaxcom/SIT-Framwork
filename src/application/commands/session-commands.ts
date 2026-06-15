@@ -21,6 +21,8 @@ import {
   VALID_TIMEFRAMES,
 } from '../../domain';
 
+import { validateInstrument } from '../../instruments';
+
 import {
   INVALID_INSTRUMENT,
   INVALID_TIMEFRAME,
@@ -56,7 +58,7 @@ export function handleCreateSession(
   const { instrument, timeframe } = command.payload;
 
   // 1. Validate instrument
-  if (!instrument || instrument.trim().length === 0) {
+  if (!instrument || !validateInstrument(instrument)) {
     return failure(INVALID_INSTRUMENT);
   }
 

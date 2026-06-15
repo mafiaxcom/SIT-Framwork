@@ -20,6 +20,7 @@ import { usePerformanceMetrics } from './hooks/usePerformanceMetrics';
 import { useTelemetry, TelemetryProvider } from '../telemetry/TelemetryProvider';
 import { FeatureFlagProvider, useFeatureFlag } from '../featureFlags';
 import { DiagnosticsPanel } from './components/diagnostics';
+import { RealityAppShell } from './reality/RealityAppShell';
 import { ApplicationHealthService } from '../health';
 import { AuditService } from '../audit';
 import { ErrorAnalytics } from '../telemetry/ErrorAnalytics';
@@ -214,6 +215,16 @@ function AppShell() {
         keywords: ['advanced', 'analytics', 'insights'],
         hotkey: 'Ctrl+5',
         action: () => setView('advanced-analytics'),
+      },
+      {
+        id: 'nav-reality',
+        title: 'Go to Reality UI',
+        description: 'Phase-driven reality trading interface',
+        category: 'navigation',
+        keywords: ['reality', 'phase', 'trading'],
+        hotkey: 'Ctrl+6',
+        action: () => setView('reality'),
+        isEnabled: () => flags.enableRealityUI,
       },
       {
         id: 'open-command-palette',
@@ -432,6 +443,9 @@ function AppShell() {
 
       case 'advanced-analytics':
         return <AdvancedAnalyticsDashboard />;
+
+      case 'reality':
+        return <RealityAppShell vixLabel={flags.enableRealityUI ? 'VIX 75' : undefined} />;
 
       default:
         return <SessionSelector />;

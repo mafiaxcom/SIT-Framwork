@@ -3,6 +3,7 @@ import { describe, it, expect, vi } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
 import { HtfBiasForm } from '../components/steps/HtfBiasForm';
 import type { StepDTO } from '../../application';
+import { InstrumentType } from '../../instruments';
 
 function createMockStep(overrides: Partial<StepDTO> = {}): StepDTO {
   return {
@@ -59,10 +60,10 @@ describe('HtfBiasForm', () => {
         priorStepEntityId={null}
       />,
     );
-    fireEvent.change(screen.getByPlaceholderText('e.g. EUR/USD'), {
-      target: { value: 'EUR/USD' },
+    fireEvent.change(screen.getByTestId('instrument-input'), {
+      target: { value: InstrumentType.VIX75 },
     });
-    expect(setValue).toHaveBeenCalledWith('instrument', 'EUR/USD');
+    expect(setValue).toHaveBeenCalledWith('instrument', InstrumentType.VIX75);
   });
 
   it('renders in readOnly mode without interaction', () => {
@@ -88,7 +89,7 @@ describe('HtfBiasForm', () => {
       <HtfBiasForm
         step={createMockStep()}
         values={{
-          instrument: 'BTC/USD',
+          instrument: InstrumentType.VIX75,
           higherTimeframe: 'H4',
           biasDirection: 'BULLISH',
           basisFromPriceAction: 'Strong breakout',
@@ -101,7 +102,7 @@ describe('HtfBiasForm', () => {
         priorStepEntityId={null}
       />,
     );
-    const instrumentInput = screen.getByPlaceholderText('e.g. EUR/USD') as HTMLInputElement;
-    expect(instrumentInput.value).toBe('BTC/USD');
+    const instrumentInput = screen.getByTestId('instrument-input') as HTMLSelectElement;
+    expect(instrumentInput.value).toBe(InstrumentType.VIX75);
   });
 });

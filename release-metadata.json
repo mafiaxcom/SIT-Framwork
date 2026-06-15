@@ -1,0 +1,27 @@
+{
+  "version": "1.1.0",
+  "type": "PLATFORM_HARDENING",
+  "certificationStatus": "CERTIFIED",
+  "baselineVersion": "1.0.0",
+  "validatorCount": 31,
+  "testCount": 1436,
+  "testFiles": 97,
+  "releaseDate": "2026-06-14",
+  "governanceClass": "B",
+  "changes": [
+    "Certified baseline snapshot (.omo/baseline/)",
+    "Validation registry snapshot test",
+    "State machine snapshot test",
+    "Workflow integrity check (verifyWorkflowIntegrity)",
+    "Integrity dashboard widget (WorkflowHealthPanel)",
+    "Session serialization round-trip tests",
+    "Session recovery tests (partial, interrupted, archived)",
+    "Session persistence health diagnostics",
+    "WorkflowMetrics analytics layer",
+    "ValidatorMetrics analytics layer",
+    "Workflow analytics dashboard widget",
+    "Change classification helper (classifyChange)",
+    "Release governance checklist",
+    "Release metadata tracking"
+  ]
+}

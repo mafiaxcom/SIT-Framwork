@@ -5,6 +5,7 @@ import { SessionSelector } from '../components/SessionSelector';
 import { WorkflowStepCard } from '../components/workflow/WorkflowStepCard';
 import { renderWithState } from './test-utils';
 import type { SessionSummaryDTO } from '../../application';
+import { InstrumentType } from '../../instruments';
 
 function makeSession(id: string, overrides: Partial<SessionSummaryDTO> = {}): SessionSummaryDTO {
   return {
@@ -104,8 +105,8 @@ describe('Accessibility — Keyboard Navigation', () => {
 
     it('Create Session button enables when instrument is filled', () => {
       renderWithState(<SessionSelector />);
-      const input = screen.getByLabelText('Instrument') as HTMLInputElement;
-      fireEvent.change(input, { target: { value: 'EUR/USD' } });
+      const input = screen.getByLabelText('Instrument') as HTMLSelectElement;
+      fireEvent.change(input, { target: { value: InstrumentType.VIX75 } });
       const button = screen.getByText('Create Session');
       expect(button.hasAttribute('disabled')).toBe(false);
     });

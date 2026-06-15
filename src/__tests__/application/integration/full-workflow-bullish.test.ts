@@ -21,6 +21,7 @@
 import { describe, it, expect } from 'vitest';
 import { createApplication } from '../../../application/di';
 import type { Application } from '../../../application/di';
+import { InstrumentType } from '../../../instruments';
 
 // ============================================================
 // Step-specific test data builders — Bullish workflow
@@ -416,7 +417,7 @@ describe('Integration: Bullish Full Workflow (13 steps)', () => {
     const sm = app.getStateManager();
 
     // Create session
-    const createResult = sm.createSession('EUR/USD', 'H1');
+    const createResult = sm.createSession(InstrumentType.VIX75, 'H1');
     expect(createResult.success).toBe(true);
     if (!createResult.success) return;
     const sessionId = createResult.data.sessionId;
@@ -470,7 +471,7 @@ describe('Integration: Bullish Full Workflow (13 steps)', () => {
     const app = createApplication();
     const sm = app.getStateManager();
 
-    const createResult = sm.createSession('EUR/USD', 'H1');
+    const createResult = sm.createSession(InstrumentType.VIX75, 'H1');
     expect(createResult.success).toBe(true);
     if (!createResult.success) return;
     const sessionId = createResult.data.sessionId;
@@ -495,7 +496,7 @@ describe('Integration: Bullish Full Workflow (13 steps)', () => {
     const app = createApplication();
     const sm = app.getStateManager();
 
-    const createResult = sm.createSession('EUR/USD', 'H1');
+    const createResult = sm.createSession(InstrumentType.VIX75, 'H1');
     expect(createResult.success).toBe(true);
     if (!createResult.success) return;
     const sessionId = createResult.data.sessionId;

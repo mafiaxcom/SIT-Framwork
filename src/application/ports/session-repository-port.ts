@@ -26,6 +26,8 @@ import type {
   Timeframe,
 } from '../../domain';
 
+import type { InstrumentType } from '../../instruments';
+
 /**
  * Filter criteria for findByFilter queries.
  *
@@ -36,8 +38,8 @@ import type {
 export interface SessionFilter {
   /** Filter by session status (e.g. IN_PROGRESS, COMPLETED). */
   status?: SessionStatus;
-  /** Filter by trading instrument (e.g. "EUR/USD"). */
-  instrument?: string;
+  /** Filter by trading instrument. */
+  instrument?: InstrumentType;
 }
 
 /**
@@ -77,12 +79,12 @@ export interface SessionRepository {
    * Domain invariant D-I14 guarantees at most one such session
    * exists at any time.
    *
-   * @param instrument  The trading instrument (e.g. "EUR/USD").
+   * @param instrument  The trading instrument.
    * @param timeframe   The higher timeframe (e.g. "H1").
    * @returns           The active session, or null if none.
    */
   findActiveByInstrumentTimeframe(
-    instrument: string,
+    instrument: InstrumentType,
     timeframe: Timeframe,
   ): AnalysisSession | null;
 

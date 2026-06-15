@@ -83,7 +83,7 @@ describe('toUserSafeError', () => {
     const error = new ApplicationError(
       'INVALID_INSTRUMENT',
       'Instrument is empty.',
-      'Please provide a valid trading instrument (e.g., EUR/USD).',
+      'Please select a valid trading instrument (Volatility 75 Index or Volatility 25 Index).',
       400,
       ErrorCategory.USER_ERROR,
       ErrorSeverity.ERROR,
@@ -94,7 +94,7 @@ describe('toUserSafeError', () => {
 
     expect(safe).toEqual({
       code: 'INVALID_INSTRUMENT',
-      message: 'Please provide a valid trading instrument (e.g., EUR/USD).',
+      message: 'Please select a valid trading instrument (Volatility 75 Index or Volatility 25 Index).',
     });
   });
 

@@ -130,7 +130,7 @@ export interface ApplicationState {
 // ============================================================
 
 /** Allowed top-level navigation views. */
-export type NavigationView = 'session-selector' | 'workflow' | 'session-review' | 'analytics' | 'advanced-analytics';
+export type NavigationView = 'session-selector' | 'workflow' | 'session-review' | 'analytics' | 'advanced-analytics' | 'reality';
 
 /** Navigation state for the presentation layer. */
 export interface NavigationState {

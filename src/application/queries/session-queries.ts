@@ -10,6 +10,7 @@
 
 import type { AnalysisSession, SessionId, SessionStatus } from '../../domain';
 import type { SessionRepository, SessionFilter } from '../ports/session-repository-port';
+import { validateInstrument } from '../../instruments';
 
 import {
   SESSION_NOT_FOUND,
@@ -78,7 +79,7 @@ function mapListFilter(
 
   const result: SessionFilter = {};
 
-  if (filter.instrument) {
+  if (filter.instrument && validateInstrument(filter.instrument)) {
     result.instrument = filter.instrument;
   }
 

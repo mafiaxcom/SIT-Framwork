@@ -1,0 +1,23 @@
+{
+  "version": "1.0.0",
+  "certifiedAt": "2026-06-14T00:00:00.000Z",
+  "workflowStages": 9,
+  "validatorCount": 31,
+  "stateCount": 33,
+  "transitionCount": 57,
+  "componentCount": 14,
+  "phaseCount": 4,
+  "testCount": 1436,
+  "testFiles": 97,
+  "certificationStatus": "CERTIFIED",
+  "deploymentStatus": "ACTIVE",
+  "baselineDescription": "Workflow Reality v1.0 certified baseline. Future releases compare against this snapshot.",
+  "history": [
+    {
+      "version": "1.0.0",
+      "date": "2026-06-14",
+      "type": "CERTIFICATION",
+      "summary": "Initial certification — 9 workflow stages, 31 validators, 1436 tests"
+    }
+  ]
+}

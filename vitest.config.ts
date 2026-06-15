@@ -2,7 +2,7 @@ import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
   test: {
-    include: ['src/domain/**/*.test.ts', 'src/__tests__/**/*.test.ts', 'src/ui/**/*.test.tsx', 'src/search/**/*.test.ts', 'src/search/**/*.test.tsx'],
+    include: ['src/domain/**/*.test.ts', 'src/__tests__/**/*.test.ts', 'src/ui/**/*.test.tsx', 'src/search/**/*.test.ts', 'src/search/**/*.test.tsx', 'src/analytics/**/*.test.ts'],
     environment: 'jsdom',
     setupFiles: ['src/ui/__tests__/setup.ts'],
     coverage: {

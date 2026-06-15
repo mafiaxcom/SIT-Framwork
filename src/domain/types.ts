@@ -12,6 +12,12 @@
 // ============================================================
 
 // ============================================================
+// 0. Import Instrument Type
+// ============================================================
+
+import type { InstrumentType } from '../instruments';
+
+// ============================================================
 // 1. Branded ID Types
 // ============================================================
 
@@ -250,7 +256,7 @@ export interface FloorCeilingLevel {
 
 // --- 'htf_bias' ---
 export interface HtfBiasInputs {
-  instrument: string;
+  instrument: InstrumentType;
   higherTimeframe: Timeframe;
   biasDirection: BiasDirection;
   basisFromPriceAction: string;
@@ -538,7 +544,7 @@ export interface WorkflowStep {
 
 export interface AnalysisSession {
   sessionId: SessionId;
-  instrument: string;
+  instrument: InstrumentType;
   timeframe: Timeframe;
   status: SessionStatus;
   startedAt: Date;

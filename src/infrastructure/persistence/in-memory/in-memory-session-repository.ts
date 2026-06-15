@@ -11,6 +11,7 @@
 
 import type { AnalysisSession, SessionId, Timeframe, SessionStatus } from '../../../domain';
 import type { SessionRepository, SessionFilter } from '../../../application/ports';
+import type { InstrumentType } from '../../../instruments';
 
 /**
  * In-memory session repository.
@@ -32,7 +33,7 @@ export class InMemorySessionRepository implements SessionRepository {
   }
 
   findActiveByInstrumentTimeframe(
-    instrument: string,
+    instrument: InstrumentType,
     timeframe: Timeframe,
   ): AnalysisSession | null {
     for (const session of this.sessions.values()) {

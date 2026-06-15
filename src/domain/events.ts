@@ -26,6 +26,8 @@ import {
   type Timeframe,
 } from './types';
 
+import type { InstrumentType } from '../instruments';
+
 // ============================================================
 // Common
 // ============================================================
@@ -59,7 +61,7 @@ interface DomainEventBase {
 export interface SessionCreatedEvent extends DomainEventBase {
   type: 'SESSION_CREATED';
   payload: {
-    instrument: string;
+    instrument: InstrumentType;
     timeframe: Timeframe;
   };
 }
@@ -164,7 +166,7 @@ export type DomainEvent =
  */
 export function createSessionCreatedEvent(
   aggregateId: SessionId,
-  instrument: string,
+  instrument: InstrumentType,
   timeframe: Timeframe,
 ): SessionCreatedEvent {
   return {

@@ -73,7 +73,7 @@ export const INVALID_INSTRUMENT: ErrorCodeEntry = {
   code: 'INVALID_INSTRUMENT',
   httpStatus: 400,
   message: 'Instrument identifier is empty or invalid.',
-  displayMessage: 'Please provide a valid trading instrument (e.g., EUR/USD).',
+  displayMessage: 'Please select a valid trading instrument (Volatility 75 Index or Volatility 25 Index).',
   category: ErrorCategory.USER_ERROR,
   severity: ErrorSeverity.ERROR,
   recoverable: true,

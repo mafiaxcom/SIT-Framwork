@@ -21,6 +21,7 @@
 import { describe, it, expect } from 'vitest';
 import { createApplication } from '../../../application/di';
 import type { Application } from '../../../application/di';
+import { InstrumentType } from '../../../instruments';
 
 // ============================================================
 // Helpers
@@ -30,7 +31,7 @@ function createApp(): Application {
   return createApplication();
 }
 
-function createSession(app: Application, instrument = 'EUR/USD', timeframe = 'H1'): string {
+function createSession(app: Application, instrument: InstrumentType = InstrumentType.VIX75, timeframe = 'H1'): string {
   const result = app.getStateManager().createSession(instrument, timeframe);
   if (!result.success) throw new Error('Failed to create session');
   return result.data.sessionId;
@@ -441,8 +442,8 @@ describe('Integration: initialize() — Auto-load behavior', () => {
     const sm = app.getStateManager();
 
     // Create two IN_PROGRESS sessions
-    createSession(app, 'EUR/USD');
-    createSession(app, 'GBP/USD');
+    createSession(app, InstrumentType.VIX75);
+    createSession(app, InstrumentType.VIX25);
 
     // Reset and initialize
     sm.resetAll();

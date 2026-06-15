@@ -20,6 +20,7 @@
 import { describe, it, expect } from 'vitest';
 import { createApplication } from '../../../application/di';
 import type { Application } from '../../../application/di';
+import { InstrumentType } from '../../../instruments';
 
 // ============================================================
 // Step-specific test data builders — Bearish workflow
@@ -404,7 +405,7 @@ describe('Integration: Bearish Full Workflow (13 steps)', () => {
     const app = createApplication();
     const sm = app.getStateManager();
 
-    const createResult = sm.createSession('GBP/USD', 'H4');
+    const createResult = sm.createSession(InstrumentType.VIX75, 'H4');
     expect(createResult.success).toBe(true);
     if (!createResult.success) return;
     const sessionId = createResult.data.sessionId;
@@ -430,12 +431,12 @@ describe('Integration: Bearish Full Workflow (13 steps)', () => {
     const app = createApplication();
     const sm = app.getStateManager();
 
-    const bullishResult = sm.createSession('EUR/USD', 'H1');
+    const bullishResult = sm.createSession(InstrumentType.VIX75, 'H1');
     expect(bullishResult.success).toBe(true);
     if (!bullishResult.success) return;
     const bullishId = bullishResult.data.sessionId;
 
-    const bearishResult = sm.createSession('GBP/USD', 'H4');
+    const bearishResult = sm.createSession(InstrumentType.VIX25, 'H4');
     expect(bearishResult.success).toBe(true);
     if (!bearishResult.success) return;
     const bearishId = bearishResult.data.sessionId;
@@ -474,14 +475,14 @@ describe('Integration: Bearish Full Workflow (13 steps)', () => {
     const sessionList = sm.getApplicationState().sessionList;
     expect(sessionList).toHaveLength(2);
     const instruments = sessionList.map((s: any) => s.instrument).sort();
-    expect(instruments).toEqual(['EUR/USD', 'GBP/USD']);
+    expect(instruments).toEqual([InstrumentType.VIX25, InstrumentType.VIX75]);
   });
 
   it('correctly tracks completed and total steps for bearish workflow', () => {
     const app = createApplication();
     const sm = app.getStateManager();
 
-    const createResult = sm.createSession('USD/JPY', 'H1');
+    const createResult = sm.createSession(InstrumentType.VIX75, 'H1');
     expect(createResult.success).toBe(true);
     if (!createResult.success) return;
     const sessionId = createResult.data.sessionId;

@@ -17,6 +17,8 @@ import type {
   SessionOutcome,
 } from '../../domain';
 
+import type { InstrumentType } from '../../instruments';
+
 import type { SessionRepository } from '../ports/session-repository-port';
 import type { Clock } from '../ports/clock-port';
 import type { EventBus } from '../events/event-bus';
@@ -41,7 +43,7 @@ export interface HandlerDeps {
 export interface CreateSessionCommand {
   type: 'CREATE_SESSION';
   payload: {
-    instrument: string;
+    instrument: InstrumentType;
     timeframe: Timeframe;
   };
 }

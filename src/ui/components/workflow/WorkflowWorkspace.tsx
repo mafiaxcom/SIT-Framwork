@@ -59,7 +59,11 @@ export function WorkflowWorkspace({ step, allSteps }: WorkflowWorkspaceProps) {
   useEffect(() => {
     if (!step) return;
     if (step.inputs) {
-      form.setValues(step.inputs as Record<string, unknown>);
+      const inputs = step.inputs as Record<string, unknown>;
+      const formValues = inputs.data && typeof inputs.data === 'object' && inputs.stepId
+        ? (inputs.data as Record<string, unknown>)
+        : inputs;
+      form.setValues(formValues);
     } else if (step.status === 'AVAILABLE') {
       form.resetForm();
     }
@@ -121,21 +125,27 @@ export function WorkflowWorkspace({ step, allSteps }: WorkflowWorkspaceProps) {
   const handleCompleteStep = useCallback(() => {
     clearError();
     const values = form.getData();
-    const outputs = getStepOutputs(step.stepId, values);
-    const inputs: Record<string, unknown> = {
+
+    const data: Record<string, unknown> = {
       ...values,
       priorStepEntityId,
     };
+
     // Set default timestamps for steps that need them
-    if (step.stepId === 'htf_bias' && !inputs.timestamp) {
-      inputs.timestamp = new Date().toISOString();
+    if (step.stepId === 'htf_bias' && !data.timestamp) {
+      data.timestamp = new Date().toISOString();
     }
-    if (step.stepId === 'poi_contact' && !inputs.contactTimestamp) {
-      inputs.contactTimestamp = new Date().toISOString();
+    if (step.stepId === 'poi_contact' && !data.contactTimestamp) {
+      data.contactTimestamp = new Date().toISOString();
     }
-    if (step.stepId === 'trade_entry' && !inputs.entryTimestamp) {
-      inputs.entryTimestamp = new Date().toISOString();
+    if (step.stepId === 'trade_entry' && !data.entryTimestamp) {
+      data.entryTimestamp = new Date().toISOString();
     }
+
+    const inputs: Record<string, unknown> = { stepId: step.stepId, data };
+    const outputData = getStepOutputs(step.stepId, values);
+    const outputs: Record<string, unknown> = { stepId: step.stepId, data: outputData };
+
     const result = completeStep(step.stepId, inputs, outputs);
     if (!result.success) {
       pushError(result.error.code, result.error.displayMessage);

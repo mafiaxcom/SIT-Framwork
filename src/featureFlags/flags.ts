@@ -17,6 +17,8 @@ export interface FeatureFlags {
   enableFavorites: boolean;
   enableSavedSearches: boolean;
   enableAdvancedFiltering: boolean;
+
+  enableRealityUI: boolean;
 }
 
 export const DEFAULT_FLAGS: FeatureFlags = {
@@ -33,4 +35,5 @@ export const DEFAULT_FLAGS: FeatureFlags = {
   enableFavorites: true,
   enableSavedSearches: true,
   enableAdvancedFiltering: true,
+  enableRealityUI: false,
 };

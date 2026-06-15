@@ -18,6 +18,7 @@
 import { describe, it, expect } from 'vitest';
 import { createApplication } from '../../../application/di';
 import type { Application } from '../../../application/di';
+import { InstrumentType } from '../../../instruments';
 
 // ============================================================
 // Helpers
@@ -36,13 +37,13 @@ describe('Integration: createSession', () => {
     const app = createApp();
     const sm = app.getStateManager();
 
-    const result = sm.createSession('EUR/USD', 'H1');
+    const result = sm.createSession(InstrumentType.VIX75, 'H1');
 
     expect(result.success).toBe(true);
     if (!result.success) return;
 
     expect(result.data.status).toBe('IN_PROGRESS');
-    expect(result.data.instrument).toBe('EUR/USD');
+    expect(result.data.instrument).toBe(InstrumentType.VIX75);
     expect(result.data.timeframe).toBe('H1');
   });
 
@@ -50,7 +51,7 @@ describe('Integration: createSession', () => {
     const app = createApp();
     const sm = app.getStateManager();
 
-    const result = sm.createSession('BTC/USD', 'D1');
+    const result = sm.createSession(InstrumentType.VIX25, 'D1');
     expect(result.success).toBe(true);
     if (!result.success) return;
 
@@ -68,7 +69,7 @@ describe('Integration: createSession', () => {
     const app = createApp();
     const sm = app.getStateManager();
 
-    const result = sm.createSession('XAU/USD', 'H4');
+    const result = sm.createSession(InstrumentType.VIX75, 'H4');
     expect(result.success).toBe(true);
     if (!result.success) return;
 
@@ -84,7 +85,7 @@ describe('Integration: createSession', () => {
     const app = createApp();
     const sm = app.getStateManager();
 
-    const result = sm.createSession('GBP/JPY', 'H1');
+    const result = sm.createSession(InstrumentType.VIX75, 'H1');
     expect(result.success).toBe(true);
     if (!result.success) return;
 
@@ -96,8 +97,8 @@ describe('Integration: createSession', () => {
     const app = createApp();
     const sm = app.getStateManager();
 
-    const r1 = sm.createSession('X', 'H1');
-    const r2 = sm.createSession('Y', 'H4');
+    const r1 = sm.createSession(InstrumentType.VIX75, 'H1');
+    const r2 = sm.createSession(InstrumentType.VIX25, 'H4');
     expect(r1.success).toBe(true);
     expect(r2.success).toBe(true);
     if (!r1.success || !r2.success) return;
@@ -109,12 +110,12 @@ describe('Integration: createSession', () => {
     const app = createApp();
     const sm = app.getStateManager();
 
-    sm.createSession('USD/JPY', 'H1');
+    sm.createSession(InstrumentType.VIX75, 'H1');
     const appState = sm.getApplicationState();
 
     // Session list should contain the new session
     expect(appState.sessionList).toHaveLength(1);
-    expect(appState.sessionList[0].instrument).toBe('USD/JPY');
+    expect(appState.sessionList[0].instrument).toBe(InstrumentType.VIX75);
     expect(appState.sessionList[0].status).toBe('IN_PROGRESS');
   });
 
@@ -122,8 +123,8 @@ describe('Integration: createSession', () => {
     const app = createApp();
     const sm = app.getStateManager();
 
-    sm.createSession('EUR/USD', 'H1');
-    sm.createSession('GBP/USD', 'H4');
+    sm.createSession(InstrumentType.VIX75, 'H1');
+    sm.createSession(InstrumentType.VIX25, 'H4');
 
     const appState = sm.getApplicationState();
     expect(appState.sessionList).toHaveLength(2);
@@ -135,7 +136,7 @@ describe('Integration: createSession', () => {
 
     const timeframes = ['M1', 'M5', 'M15', 'M30', 'H1', 'H4', 'D1', 'W1', 'MN'];
     for (const tf of timeframes) {
-      const result = sm.createSession(`INSTR/${tf}`, tf);
+      const result = sm.createSession(InstrumentType.VIX75, tf);
       expect(result.success).toBe(true);
       if (!result.success) return;
       expect(result.data.timeframe).toBe(tf);

@@ -1,0 +1,143 @@
+- generic [ref=e3]:
+  - banner "Application header" [ref=e4]:
+    - generic [ref=e5]:
+      - heading "SITTrading Process Application" [level=1] [ref=e6]
+      - generic "Workflow view" [ref=e34]: Workflow
+    - generic [ref=e8]:
+      - generic [ref=e9]:
+        - status "Not yet saved" [ref=e10]: No saves yet
+        - button "Open command palette (Ctrl+K)" [ref=e11] [cursor=pointer]: ⌘
+        - button "Open recent activity" [ref=e12] [cursor=pointer]: ⏱
+        - button "Open import/export panel" [ref=e13] [cursor=pointer]: ⇆
+        - button "Open diagnostics panel" [ref=e14] [cursor=pointer]: 🔍
+      - button "Back to session selector" [ref=e35] [cursor=pointer]: ← Back to Sessions
+  - generic [ref=e15]:
+    - complementary "Navigation" [ref=e36]:
+      - generic [ref=e37]:
+        - button "Back to session selector" [ref=e38] [cursor=pointer]: ← Sessions
+        - generic [ref=e40]:
+          - generic [ref=e41]:
+            - generic [ref=e42]: Progress
+            - generic [ref=e43]: 0/13 Complete
+          - generic [ref=e44]:
+            - progressbar "Workflow progress"
+        - generic [ref=e45]: Workflow Steps
+        - 'button "Step 1: HTF Bias — IN_PROGRESS" [ref=e140] [cursor=pointer]':
+          - generic [ref=e47]:
+            - generic [ref=e48]: 1. HTF Bias
+            - generic [ref=e49]: IN_PROGRESS
+          - generic [ref=e50]: In Progress
+        - 'button "Step 2: HTF POI — LOCKED" [disabled] [ref=e51]':
+          - generic [ref=e52]:
+            - generic [ref=e53]: 2. HTF POI
+            - generic [ref=e54]: LOCKED
+          - generic [ref=e55]: Locked
+        - 'button "Step 3: POI Contact — LOCKED" [disabled] [ref=e56]':
+          - generic [ref=e57]:
+            - generic [ref=e58]: 3. POI Contact
+            - generic [ref=e59]: LOCKED
+          - generic [ref=e60]: Locked
+        - 'button "Step 4: Opposing Move — LOCKED" [disabled] [ref=e61]':
+          - generic [ref=e62]:
+            - generic [ref=e63]: 4. Opposing Move
+            - generic [ref=e64]: LOCKED
+          - generic [ref=e65]: Locked
+        - 'button "Step 5: Drop To M15/M30 — LOCKED" [disabled] [ref=e66]':
+          - generic [ref=e67]:
+            - generic [ref=e68]: 5. Drop To M15/M30
+            - generic [ref=e69]: LOCKED
+          - generic [ref=e70]: Locked
+        - 'button "Step 6: Floors & Ceilings — LOCKED" [disabled] [ref=e71]':
+          - generic [ref=e72]:
+            - generic [ref=e73]: 6. Floors & Ceilings
+            - generic [ref=e74]: LOCKED
+          - generic [ref=e75]: Locked
+        - 'button "Step 7: Structural Shift — LOCKED" [disabled] [ref=e76]':
+          - generic [ref=e77]:
+            - generic [ref=e78]: 7. Structural Shift
+            - generic [ref=e79]: LOCKED
+          - generic [ref=e80]: Locked
+        - 'button "Step 8: Break Confirmation — LOCKED" [disabled] [ref=e81]':
+          - generic [ref=e82]:
+            - generic [ref=e83]: 8. Break Confirmation
+            - generic [ref=e84]: LOCKED
+          - generic [ref=e85]: Locked
+        - 'button "Step 9: Retest Confirmation — LOCKED" [disabled] [ref=e86]':
+          - generic [ref=e87]:
+            - generic [ref=e88]: 9. Retest Confirmation
+            - generic [ref=e89]: LOCKED
+          - generic [ref=e90]: Locked
+        - 'button "Step 10: Rejection Confirmation — LOCKED" [disabled] [ref=e91]':
+          - generic [ref=e92]:
+            - generic [ref=e93]: 10. Rejection Confirmation
+            - generic [ref=e94]: LOCKED
+          - generic [ref=e95]: Locked
+        - 'button "Step 11: Trade Entry — LOCKED" [disabled] [ref=e96]':
+          - generic [ref=e97]:
+            - generic [ref=e98]: 11. Trade Entry
+            - generic [ref=e99]: LOCKED
+          - generic [ref=e100]: Locked
+        - 'button "Step 12: Scalp vs Hold — LOCKED" [disabled] [ref=e101]':
+          - generic [ref=e102]:
+            - generic [ref=e103]: 12. Scalp vs Hold
+            - generic [ref=e104]: LOCKED
+          - generic [ref=e105]: Locked
+        - 'button "Step 13: Journal & Score — LOCKED" [disabled] [ref=e106]':
+          - generic [ref=e107]:
+            - generic [ref=e108]: 13. Journal & Score
+            - generic [ref=e109]: LOCKED
+          - generic [ref=e110]: Locked
+    - main "Main content" [ref=e16]:
+      - generic [ref=e111]:
+        - generic [ref=e112]:
+          - generic [ref=e113]:
+            - 'heading "Step 1: HTF Bias" [level=2] [ref=e115]'
+            - generic [ref=e117]: In Progress
+          - generic [ref=e141]: "Started: 6/14/2026, 7:45:06 AM"
+          - generic [ref=e118]:
+            - button "Complete Step" [ref=e142] [cursor=pointer]
+            - button "Abandon" [ref=e143] [cursor=pointer]
+        - generic [ref=e120]:
+          - paragraph [ref=e144]: Fill in the fields below and click "Complete Step" when done.
+          - generic [ref=e122]:
+            - generic [ref=e123]: Higher Timeframe Bias Assessment
+            - generic [ref=e124]:
+              - generic [ref=e125]: Instrument *
+              - combobox "Instrument *" [ref=e126]:
+                - option "-- Select --" [selected]
+                - option "Volatility 75 Index"
+                - option "Volatility 25 Index"
+            - generic [ref=e127]:
+              - generic [ref=e128]: Higher Timeframe *
+              - combobox "Higher Timeframe *" [ref=e129]:
+                - option "-- Select --" [selected]
+                - option "1 Minute"
+                - option "5 Minutes"
+                - option "15 Minutes"
+                - option "30 Minutes"
+                - option "1 Hour"
+                - option "4 Hours"
+                - option "Daily"
+                - option "Weekly"
+                - option "Monthly"
+            - generic [ref=e130]:
+              - generic [ref=e131]: Bias Direction *
+              - combobox "Bias Direction *" [ref=e132]:
+                - option "-- Select --" [selected]
+                - option "Bullish"
+                - option "Bearish"
+                - option "Neutral"
+            - generic [ref=e133]:
+              - generic [ref=e134]: Basis from Price Action *
+              - textbox "Basis from Price Action *" [ref=e135]:
+                - /placeholder: Explain the price action basis for this bias
+            - generic [ref=e136]:
+              - generic [ref=e137]: Confidence Level *
+              - combobox "Confidence Level *" [ref=e138]:
+                - option "-- Select --" [selected]
+                - option "High"
+                - option "Medium"
+                - option "Low"
+          - button "Complete Step" [ref=e146] [cursor=pointer]
+        - generic [ref=e139]: This application records and validates workflow execution. It does not generate trading signals, predictions, recommendations, or trade advice.
+  - contentinfo "Application footer" [ref=e33]: Trading Process Application — Workflow enforcement tool. Not financial advice.

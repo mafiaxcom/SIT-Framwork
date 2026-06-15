@@ -69,7 +69,11 @@ export function StepWorkArea({ step, allSteps, onStepUpdated }: StepWorkAreaProp
   // Initialize form values from step inputs when step changes
   useEffect(() => {
     if (step.inputs) {
-      stepForm.setValues(step.inputs as Record<string, unknown>);
+      const inputs = step.inputs as Record<string, unknown>;
+      const formValues = inputs.data && typeof inputs.data === 'object' && inputs.stepId
+        ? (inputs.data as Record<string, unknown>)
+        : inputs;
+      stepForm.setValues(formValues);
     } else if (step.status === 'AVAILABLE') {
       stepForm.resetForm();
     }
@@ -94,24 +98,26 @@ export function StepWorkArea({ step, allSteps, onStepUpdated }: StepWorkAreaProp
     setLocalError(null);
 
     const values = stepForm.getData();
-    const outputs = getStepOutputs(step.stepId, values);
 
-    // Include all values as inputs (including priorStepEntityId and timestamps)
-    const inputs: Record<string, unknown> = {
+    const data: Record<string, unknown> = {
       ...values,
       priorStepEntityId,
     };
 
     // Set default timestamps
-    if (step.stepId === 'htf_bias' && !inputs.timestamp) {
-      inputs.timestamp = new Date().toISOString();
+    if (step.stepId === 'htf_bias' && !data.timestamp) {
+      data.timestamp = new Date().toISOString();
     }
-    if (step.stepId === 'poi_contact' && !inputs.contactTimestamp) {
-      inputs.contactTimestamp = new Date().toISOString();
+    if (step.stepId === 'poi_contact' && !data.contactTimestamp) {
+      data.contactTimestamp = new Date().toISOString();
     }
-    if (step.stepId === 'trade_entry' && !inputs.entryTimestamp) {
-      inputs.entryTimestamp = new Date().toISOString();
+    if (step.stepId === 'trade_entry' && !data.entryTimestamp) {
+      data.entryTimestamp = new Date().toISOString();
     }
+
+    const inputs: Record<string, unknown> = { stepId: step.stepId, data };
+    const outputData = getStepOutputs(step.stepId, values);
+    const outputs: Record<string, unknown> = { stepId: step.stepId, data: outputData };
 
     completeStep(step.stepId, inputs, outputs);
     onStepUpdated();
